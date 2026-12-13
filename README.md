@@ -53,16 +53,14 @@ of ROM contents beyond the file extension, by design.
 The launcher site is served at
 <https://robloxgamee1231-ctrl.github.io/Sonic-Port/>.
 
-- The Pages site config (repo Settings -> Pages) is set to **"Deploy from a
-  branch: `main`, `/`** (legacy/branch-based deployment). GitHub serves the
-  static files from the repo root directly — no Actions workflow required.
-- `.github/workflows/pages.yml` exists for the optional "GitHub Actions"
-  build type: if the site is switched back to workflow-based deploys, the
-  workflow builds a `_site/` artifact from only the runtime files
-  (`index.html`, `assets/`, `bundle/`, the genesis-plus-gx core) and deploys
-  it. Under the current legacy source it does not run.
-- First build can take 1-2 minutes after a Pages setting change; the URL
-  stays the same once the build finishes.
+- The Pages site config (repo Settings -> Pages) is set to **"GitHub Actions"**
+  (workflow-based deployment). `.github/workflows/pages.yml` builds a `_site/`
+  artifact from only the runtime files (`index.html`, `assets/`, `bundle/`, the
+  genesis-plus-gx core) and deploys it via `actions/deploy-pages`.
+- It runs on every push to `main` and on manual dispatch. A typical deploy
+  takes under a minute (the run includes artifact upload and the Pages deploy).
+- Pages config note: the URL is the project-page URL (`/Sonic-Port/`); the
+  workflow updates it automatically, no manual URL editing needed.
 
 ## Not included / not verified
 
