@@ -98,4 +98,14 @@
 
 	// keep the desktop hint bar from clashing with touch overlays
 	if (hintBar) hintBar.hidden = isTouchDevice;
+
+	// the upload card disappearing means a ROM is running: drop the hint bar
+	// so it does not sit over the emulator
+	var ffd = document.getElementById("ffd");
+	if (ffd && hintBar && window.MutationObserver) {
+		var hintObserver = new MutationObserver(function() {
+			if (getComputedStyle(ffd).display === "none") hintBar.hidden = true;
+		});
+		hintObserver.observe(ffd, { attributes: true, attributeFilter: ["style"] });
+	}
 })();
