@@ -412,6 +412,12 @@ if (queries.hasOwnProperty("console")) conw.open({width: 450, height: 250, left:
 	systemName.textContent = systems[core] || ".bin";
 
 	setStatus("Getting core");
+	window.setTimeout(function() {
+		if (!wasmReady) {
+			canvas.style.backgroundImage = "none";
+			new sideAlert("Core is slow to load (or failed) - reload the page, try Chrome/Edge, and check the console", 8000);
+		}
+	}, 45000);
 	getCore(core, function() {
 		removeStatus("Getting core");
 		log("Got core: " + core);
@@ -734,7 +740,7 @@ function afterStart() {
 // start
 function initFromData(data) {
 	window.onbeforeunload = function() { return true; }
-	async function waitForReady() {
+	async function waitForReady(attempt) {
 		if (wasmReady && bundleReady) {
 			setStatus("Waiting for emulator");
 			log("Initializing with " + data.byteLength + " bytes of data");
@@ -795,7 +801,16 @@ function initFromData(data) {
 			
 			window.setTimeout(afterStart, 2000);
 		} else {
-			window.setTimeout(waitForReady, 1000);
+			attempt = (attempt || 0) + 1;
+			if (attempt > 60) {
+				// give up loudly instead of hanging on the loading screen
+				setStatus("");
+				canvas.style.backgroundImage = "none";
+				ffd.style.display = "block";
+				new sideAlert("Emulator failed to load - check the browser console, try Chrome/Edge, and reload", 10000);
+				return;
+			}
+			window.setTimeout(function() { waitForReady(attempt); }, 1000);
 		}
 	}
 	waitForReady();
@@ -805,6 +820,12 @@ var Module = {
 	canvas: canvas,
 	noInitialRun: true,
 	arguments: ["/rom.bin", "--verbose"],
+	onAbort: function(message) {
+		log("Core abort: " + message);
+		canvas.style.backgroundImage = "none";
+		new sideAlert("Core failed: " + message, 10000);
+		ffd.style.display = "block";
+	},
 	onRuntimeInitialized: function() {
 		wasmReady = true;
 		log("WASM compiled");
