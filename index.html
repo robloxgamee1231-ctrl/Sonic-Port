@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Frontend: webretro (MIT, https://github.com/BinBashBanana/webretro) -->
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Sonic Port</title>
+		<link rel="stylesheet" href="assets/base.css?v=6.3">
+		<link rel="stylesheet" href="assets/jswindow.css">
+	</head>
+	<body>
+		<div class="main" id="mainarea">
+			<ul id="menu">
+				<div id="menuindicator">
+					<h1>&uarr;</h1>
+					<h2>Menu</h2>
+				</div>
+				<li>Controls
+					<ul>
+						<li>Start: Enter</li>
+						<li>Select: Space</li>
+						<li>L/R Triggers: RO</li>
+						<li>L/R Shoulders: EP</li>
+						<li>ABXY Buttons: HGYT</li>
+						<li>DPad: Arrow keys</li>
+						<li>Left joy/thumb: WASDX</li>
+						<li>Right joy/thumb: IJKL,</li>
+						<li><a target="_blank" title="Opens in new tab" href="assets/controller_layout.png">Controller Layout</a></li>
+						<!-- Toggle menu: F1, Save state: F2, Load state: F3 -->
+						<li class="menu-long menu-nohover">Please note that these are just the bindings that are set, but actual keybindings may vary.</li>
+					</ul>
+				</li>
+				<li>Saves
+					<ul>
+						<li class="pointer disabled" id="savegame">Save Game</li>
+						<li class="pointer disabled" id="exportsave">Export SRAM</li>
+						<li class="pointer disabled" id="importsave">Import SRAM</li>
+						<li class="disabled"><input type="checkbox" id="autosave" checked disabled>Autosave (5m)</li>
+					</ul>
+				</li>
+				<li>States
+					<ul>
+						<li class="pointer disabled" id="savestate" title="F2">Save State (F2)</li>
+						<li class="pointer disabled" id="loadstate" title="F3">Load State (F3)</li>
+						<li class="pointer disabled" id="undosavestate">Undo Save State</li>
+						<li class="pointer disabled" id="undoloadstate">Undo Load State</li>
+						<li class="pointer disabled" id="exportstate">Export State</li>
+						<li class="pointer disabled" id="importstate">Import State</li>
+					</ul>
+				</li>
+				<li>Graphics
+					<ul>
+						<li class="disabled"><input type="checkbox" id="smooth" disabled>Smooth Pixels</li>
+						<li class="disabled" title="Warning: this will make the cursor position innacurate. You probably won't notice it unless you are using the menu."><input type="checkbox" id="doubleres" disabled>Double Resolution</li>
+					</ul>
+				</li>
+				<li id="consolebutton">
+					Console
+				</li>
+				<li id="menubutton" class="disabled" title="F1">
+					Menu
+				</li>
+				<li id="pause" class="disabled">
+					Pause
+				</li>
+			</ul>
+			<div id="ffd" style="display: none;">
+				<div id="ffdcontent">
+					<h2>Upload a <span id="systemname">.bin</span> ROM</h2>
+					<input type="file" class="upload" id="upload">
+					<label for="upload" class="uploadbutton uploadlabel">Choose File</label>
+					<p class="ffdhint">Drop a .bin here — or any Genesis/Mega Drive ROM — and it boots right away. Works with regular and modded ROMs. Save data is kept per ROM name in this browser.</p>
+				</div>
+				<div class="source">
+					<a href="https://github.com/BinBashBanana/webretro" target="_blank" rel="noopener">Frontend (webretro, MIT)</a>
+					<a href="https://github.com/libretro/genesis-plus-gx" target="_blank" rel="noopener">Core (genesis-plus-gx)</a>
+					<span id="versionindicator"></span>
+				</div>
+			</div>
+			<p id="updatenotice"></p>
+			<canvas id="canvas" class="texturePixelated"></canvas>
+			<input type="button" id="startbutton" value="Start">
+			<div id="canvasmask">
+				<div id="resume">
+					<div>
+						<h1>Paused</h1>
+						<h3>Click to resume</h3>
+					</div>
+				</div>
+				<div id="sidealertholder"></div>
+			</div>
+		</div>
+		<script type="text/javascript" src="assets/zip-2.2.26.min.js"></script>
+		<script type="text/javascript" src="assets/md5.min.js"></script>
+		<script type="text/javascript" src="assets/jswindow.js"></script>
+		<script type="text/javascript" src="assets/charToCodeMap.js"></script>
+		<script type="text/javascript" src="assets/base.js?v=6.3"></script>
+	</body>
+</html>
