@@ -9,6 +9,7 @@
 		<link rel="stylesheet" href="assets/jswindow.css">
 	</head>
 	<body>
+		<button type="button" id="portsbutton" title="In-made ports">In-made ports</button>
 		<div class="main" id="mainarea">
 			<ul id="menu">
 				<div id="menuindicator">
@@ -95,5 +96,33 @@
 		<script type="text/javascript" src="assets/jswindow.js"></script>
 		<script type="text/javascript" src="assets/charToCodeMap.js"></script>
 		<script type="text/javascript" src="assets/base.js?v=6.3"></script>
+		<div id="portspanel" hidden>
+			<div id="portspanelcard">
+				<button type="button" id="portsclose" title="Close">&times;</button>
+				<h2>In-made ports</h2>
+				<p class="ports-note">Genesis / Mega Drive ports of <i>Sonic the Hedgehog</i>. Everything in this list is a commercial Sega title — ROMs are not hosted here and are not included. Bring your own ROM and drop it onto the launcher.</p>
+				<ul class="ports-list">
+					<li><span class="ports-title">Sonic the Hedgehog</span><span class="ports-meta">Genesis · 1991 · the 8-bit Sonic ported to the 16-bit platform</span></li>
+					<li><span class="ports-title">Sonic the Hedgehog 2</span><span class="ports-meta">Genesis · 1992</span></li>
+					<li><span class="ports-title">Sonic Spinball</span><span class="ports-meta">Genesis · 1993 · SEGA original</span></li>
+					<li><span class="ports-title">Sonic the Hedgehog 3</span><span class="ports-meta">Genesis · 1994</span></li>
+					<li><span class="ports-title">Sonic 3 &amp; Knuckles</span><span class="ports-meta">Genesis · 1994 · SEGA original</span></li>
+				</ul>
+				<p class="ports-note"><i>Sonic Mania</i> (2017, SEGA) is a modern paid PC title — $19.99 on Steam — not a port and not hosted here. Year-level only, per Sega's official release history; confirm exact release dates against primary sources before citing them.</p>
+			</div>
+		</div>
+		<script type="text/javascript">
+			var portsButton = document.getElementById("portsbutton");
+			var portsPanel = document.getElementById("portspanel");
+			var portsClose = document.getElementById("portsclose");
+			function togglePorts() {
+				portsPanel.hidden = !portsPanel.hidden;
+			}
+			portsButton.addEventListener("click", togglePorts);
+			portsClose.addEventListener("click", togglePorts);
+			document.addEventListener("keydown", function(e) {
+				if (e.key === "Escape" && !portsPanel.hidden) togglePorts();
+			});
+		</script>
 	</body>
 </html>

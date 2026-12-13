@@ -40,6 +40,15 @@ Any .bin that is a Genesis / Mega Drive ROM — original, modded, or a *corrupt*
 ROM will error or show garbage as the emulator reports. There is no validation
 of ROM contents beyond the file extension, by design.
 
+## In-made ports
+
+The launcher page has an **In-made ports** section (top-right button, `Esc` to close)
+listing the Genesis/Mega Drive Sonic ports you can boot from this page — Sonic the
+Hedgehog (1991), Sonic 2, Sonic Spinball, Sonic the Hedgehog 3 and Sonic 3 & Knuckles.
+The list is a reference, not a downloader: no ROMs, no binaries and no BIOS are
+hosted here; you supply your own ROM file. `Sonic Mania` is a modern paid commercial
+title (SEGA, $19.99 on Steam) and is not hosted here either.
+
 ## Not included / not verified
 
 - No ROMs, no BIOS. The Mega Drive TMSS BIOS is copyrighted and is not shipped.

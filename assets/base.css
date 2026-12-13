@@ -435,3 +435,108 @@ body.paused #resume {
 	color: #555;
 	padding: 0 6px 4px;
 }
+
+/* Sonic Port: In-made ports overlay */
+#portsbutton {
+	position: fixed;
+	top: 10px;
+	right: 10px;
+	z-index: 30;
+	font: 600 13px/1.2 sans-serif;
+	color: #eee;
+	background: rgba(10, 10, 12, 0.75);
+	border: 1px solid #367cf1;
+	border-radius: 6px;
+	padding: 8px 12px;
+	cursor: pointer;
+	backdrop-filter: blur(4px);
+}
+
+#portsbutton:hover { background: rgba(20, 20, 26, 0.95); }
+
+#portspanel {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	background: rgba(5, 5, 8, 0.82);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	backdrop-filter: blur(6px);
+}
+
+#portspanel[hidden] { display: none; }
+
+#portspanelcard {
+	position: relative;
+	max-width: 640px;
+	width: calc(100% - 40px);
+	max-height: 86vh;
+	overflow: auto;
+	background: #15161c;
+	border: 1px solid #2a2c36;
+	border-radius: 10px;
+	padding: 22px 26px;
+	color: #e8e8ee;
+	box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+#portspanelcard h2 {
+	margin: 0 0 8px;
+	font-size: 22px;
+	letter-spacing: 0.4px;
+	color: #fff;
+}
+
+.ports-note {
+	margin: 6px 0 16px;
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: #a9abb8;
+}
+
+#portsbutton-close, #portsclose {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	font-size: 22px;
+	line-height: 1;
+	background: none;
+	border: none;
+	color: #a9abb8;
+	cursor: pointer;
+	padding: 4px 8px;
+}
+
+#portsclose:hover { color: #fff; }
+
+.ports-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+
+.ports-list li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto auto;
+	gap: 2px 12px;
+	padding: 10px 12px;
+	background: #1c1e26;
+	border: 1px solid #2a2c36;
+	border-radius: 8px;
+}
+
+.ports-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.ports-meta {
+	font-size: 12px;
+	color: #a9abb8;
+	font-family: monospace;
+	grid-column: 1 / -1;
+}
