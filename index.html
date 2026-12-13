@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!-- Frontend: webretro (MIT, https://github.com/BinBashBanana/webretro) -->
-<html>
+<html lang="en">
 	<head>
 		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+		<meta name="theme-color" content="#0b0e13">
 		<title>Sonic Port</title>
-		<link rel="stylesheet" href="assets/base.css?v=6.3">
+		<link rel="stylesheet" href="assets/base.css?v=2">
 		<link rel="stylesheet" href="assets/jswindow.css">
 	</head>
 	<body>
-		<button type="button" id="portsbutton" title="In-made ports">In-made ports</button>
 		<div class="main" id="mainarea">
 			<ul id="menu">
 				<div id="menuindicator">
@@ -20,15 +20,12 @@
 					<ul>
 						<li>Start: Enter</li>
 						<li>Select: Space</li>
-						<li>L/R Triggers: RO</li>
-						<li>L/R Shoulders: EP</li>
-						<li>ABXY Buttons: HGYT</li>
-						<li>DPad: Arrow keys</li>
-						<li>Left joy/thumb: WASDX</li>
-						<li>Right joy/thumb: IJKL,</li>
-						<li><a target="_blank" title="Opens in new tab" href="assets/controller_layout.png">Controller Layout</a></li>
+						<li>A/B/X/Y: hgyt</li>
+						<li>D-Pad: Arrow keys</li>
+						<li>Sticks: vasdx &amp; ijkl</li>
+						<li><a target="_blank" title="Opens in new tab" href="assets/controller_layout.png">Controller layout</a></li>
 						<!-- Toggle menu: F1, Save state: F2, Load state: F3 -->
-						<li class="menu-long menu-nohover">Please note that these are just the bindings that are set, but actual keybindings may vary.</li>
+						<li class="menu-long menu-nohover">Bindings are defaults; actual keybindings may vary by build.</li>
 					</ul>
 				</li>
 				<li>Saves
@@ -51,30 +48,28 @@
 				</li>
 				<li>Graphics
 					<ul>
-						<li class="disabled"><input type="checkbox" id="smooth" disabled>Smooth Pixels</li>
-						<li class="disabled" title="Warning: this will make the cursor position innacurate. You probably won't notice it unless you are using the menu."><input type="checkbox" id="doubleres" disabled>Double Resolution</li>
+						<li class="disabled"><input type="checkbox" id="smooth" disabled>Smooth pixels</li>
+						<li class="disabled" title="Makes cursor positions inaccurate"><input type="checkbox" id="doubleres" disabled>Double resolution</li>
 					</ul>
 				</li>
-				<li id="consolebutton">
-					Console
-				</li>
-				<li id="menubutton" class="disabled" title="F1">
-					Menu
-				</li>
-				<li id="pause" class="disabled">
-					Pause
-				</li>
+				<li id="consolebutton">Console</li>
+				<li id="menubutton" class="disabled" title="F1">Menu</li>
+				<li id="pause" class="disabled">Pause</li>
 			</ul>
 			<div id="ffd" style="display: none;">
 				<div id="ffdcontent">
-					<h2>Upload a <span id="systemname">.bin</span> ROM</h2>
-					<input type="file" class="upload" id="upload">
-					<label for="upload" class="uploadbutton uploadlabel">Choose File</label>
-					<p class="ffdhint">Drop a .bin here — or any Genesis/Mega Drive ROM — and it boots right away. Works with regular and modded ROMs. Save data is kept per ROM name in this browser.</p>
+					<div class="ffdbox">
+						<p class="ffdbrand">SONIC PORT</p>
+						<p class="ffdsub">Genesis / Mega Drive .bin runner</p>
+						<h2>Drop a <span id="systemname">.bin</span> ROM<br>or choose a file</h2>
+						<p class="ffdhint">Regular, modded or corrupted — the core runs whatever bytes you hand it. <span id="ffddrag">Nothing is uploaded, hosted or sent anywhere: it runs locally in this browser.</span></p>
+						<input type="file" class="upload" id="upload" accept=".bin,.zip,.mdx,.md,.smd,.gen,.sms,.gg,.sg,.68k,.chd">
+						<label for="upload" class="uploadbutton uploadlabel">Choose file</label>
+					</div>
 				</div>
 				<div class="source">
-					<a href="https://github.com/BinBashBanana/webretro" target="_blank" rel="noopener">Frontend (webretro, MIT)</a>
-					<a href="https://github.com/libretro/genesis-plus-gx" target="_blank" rel="noopener">Core (genesis-plus-gx)</a>
+					<a href="https://github.com/BinBashBanana/webretro" target="_blank" rel="noopener">Frontend: webretro (MIT)</a>
+					<a href="https://github.com/libretro/genesis-plus-gx" target="_blank" rel="noopener">Core: genesis-plus-gx</a>
 					<span id="versionindicator"></span>
 				</div>
 			</div>
@@ -91,38 +86,38 @@
 				<div id="sidealertholder"></div>
 			</div>
 		</div>
+
+		<div id="controllerchip" class="chip" hidden></div>
+
+		<div id="touch-controls" hidden>
+			<div class="touch-dpad">
+				<button type="button" class="touch-btn" data-key="ArrowUp" style="grid-area: up">▲</button>
+				<button type="button" class="touch-btn" data-key="ArrowLeft" style="grid-area: left">◀</button>
+				<button type="button" class="touch-btn" data-key="ArrowRight" style="grid-area: right">▶</button>
+				<button type="button" class="touch-btn" data-key="ArrowDown" style="grid-area: down">▼</button>
+			</div>
+			<div class="touch-actions">
+				<button type="button" class="touch-btn touch-startbtn" data-key="Enter">START</button>
+				<button type="button" class="touch-btn touch-selectbtn" data-key="Space">SELECT</button>
+				<button type="button" class="touch-btn touch-ab" data-key="KeyH">A</button>
+				<button type="button" class="touch-btn touch-ab" data-key="KeyG">B</button>
+			</div>
+		</div>
+
+		<footer id="hintbar">
+			<span class="hint-item"><b>↑ ↓ ← →</b> move</span>
+			<span class="hint-item"><b>H</b>/<b>G</b> A/B</span>
+			<span class="hint-item"><b>Enter</b> start</span>
+			<span class="hint-item"><b>Space</b> select</span>
+			<span class="hint-item"><b>F1</b> menu</span>
+			<span class="hint-item"><b>F2</b>/<b>F3</b> states</span>
+		</footer>
+
 		<script type="text/javascript" src="assets/zip-2.2.26.min.js"></script>
 		<script type="text/javascript" src="assets/md5.min.js"></script>
 		<script type="text/javascript" src="assets/jswindow.js"></script>
 		<script type="text/javascript" src="assets/charToCodeMap.js"></script>
-		<script type="text/javascript" src="assets/base.js?v=6.3"></script>
-		<div id="portspanel" hidden>
-			<div id="portspanelcard">
-				<button type="button" id="portsclose" title="Close">&times;</button>
-				<h2>In-made ports</h2>
-				<p class="ports-note">Genesis / Mega Drive ports of <i>Sonic the Hedgehog</i>. Everything in this list is a commercial Sega title — ROMs are not hosted here and are not included. Bring your own ROM and drop it onto the launcher.</p>
-				<ul class="ports-list">
-					<li><span class="ports-title">Sonic the Hedgehog</span><span class="ports-meta">Genesis · 1991 · the 8-bit Sonic ported to the 16-bit platform</span></li>
-					<li><span class="ports-title">Sonic the Hedgehog 2</span><span class="ports-meta">Genesis · 1992</span></li>
-					<li><span class="ports-title">Sonic Spinball</span><span class="ports-meta">Genesis · 1993 · SEGA original</span></li>
-					<li><span class="ports-title">Sonic the Hedgehog 3</span><span class="ports-meta">Genesis · 1994</span></li>
-					<li><span class="ports-title">Sonic 3 &amp; Knuckles</span><span class="ports-meta">Genesis · 1994 · SEGA original</span></li>
-				</ul>
-				<p class="ports-note"><i>Sonic Mania</i> (2017, SEGA) is a modern paid PC title — $19.99 on Steam — not a port and not hosted here. Year-level only, per Sega's official release history; confirm exact release dates against primary sources before citing them.</p>
-			</div>
-		</div>
-		<script type="text/javascript">
-			var portsButton = document.getElementById("portsbutton");
-			var portsPanel = document.getElementById("portspanel");
-			var portsClose = document.getElementById("portsclose");
-			function togglePorts() {
-				portsPanel.hidden = !portsPanel.hidden;
-			}
-			portsButton.addEventListener("click", togglePorts);
-			portsClose.addEventListener("click", togglePorts);
-			document.addEventListener("keydown", function(e) {
-				if (e.key === "Escape" && !portsPanel.hidden) togglePorts();
-			});
-		</script>
+		<script type="text/javascript" src="assets/base.js?v=2"></script>
+		<script type="text/javascript" src="assets/touch.js?v=2"></script>
 	</body>
 </html>

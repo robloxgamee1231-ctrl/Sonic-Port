@@ -26,10 +26,18 @@ in a browser. Chrome/Edge and other Chromium browsers render best.
      `.mdx .md .smd .gen .sms .gg .sg .68k .chd`).
    - `.zip` archives of Genesis ROMs are also accepted.
 2. The ROM boots immediately (no menu, nothing to configure).
-3. Keyboard controls: D-pad = arrow keys, A/B/X/Y = H/G/Y/T, Start = Enter,
-   Select = Space, L/R triggers = R/O, L/R shoulders = E/P, left stick = WASD,
-   right stick = IJKL. F1 opens the RetroArch menu (pause, saves, states),
-   F2/F3 for save/load state.
+3. Controls depend on where you are:
+   - **Desktop / keyboard:** D-pad = arrow keys, A/B/X/Y = H/G/Y/T, Start = Enter,
+     Select = Space, L/R triggers = R/O, L/R shoulders = E/P, left stick = WASD,
+     right stick = IJKL. F1 opens the RetroArch menu (pause, saves, states),
+     F2/F3 for save/load state.
+   - **Gamepad:** any connected controller works through the Web Gamepad API — the
+     core samples the pad natively. A status chip in the top-right reports
+     connections, and touch controls hide while a pad is connected.
+   - **Phone / tablet (touch):** on coarse-pointer devices (touch screens)
+     on-screen controls appear at the bottom — D-pad, A/B, Start, Select.
+     They dispatch the same key events as the keyboard. Rotate to landscape
+     for the best layout.
 4. Save data is stored per ROM name in this browser's IndexedDB
    (keep the same filename to keep your save; renaming a ROM loses its save).
 
@@ -40,16 +48,12 @@ Any .bin that is a Genesis / Mega Drive ROM — original, modded, or a *corrupt*
 ROM will error or show garbage as the emulator reports. There is no validation
 of ROM contents beyond the file extension, by design.
 
-## In-made ports
-
-The launcher page has an **In-made ports** section (top-right button, `Esc` to close)
-listing the Genesis/Mega Drive Sonic ports you can boot from this page — Sonic the
-Hedgehog (1991), Sonic 2, Sonic Spinball, Sonic the Hedgehog 3 and Sonic 3 & Knuckles.
-The list is a reference, not a downloader: no ROMs, no binaries and no BIOS are
-hosted here; you supply your own ROM file. `Sonic Mania` is a modern paid commercial
-title (SEGA, $19.99 on Steam) and is not hosted here either.
-
 ## Not included / not verified
+
+- Touch controls and the gamepad chip are implemented but **unverified in a real
+  browser** — this sandbox has no browser, no gamepad and no touch screen. The
+  gamepad path is the core's native Web Gamepad API sampling (unchanged from
+  upstream); the touch buttons dispatch standard KeyboardEvents.
 
 - No ROMs, no BIOS. The Mega Drive TMSS BIOS is copyrighted and is not shipped.
   Many Genesis ROMs boot without it; a few games need it.
