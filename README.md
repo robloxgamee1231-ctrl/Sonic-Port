@@ -48,6 +48,21 @@ Any .bin that is a Genesis / Mega Drive ROM — original, modded, or a *corrupt*
 ROM will error or show garbage as the emulator reports. There is no validation
 of ROM contents beyond the file extension, by design.
 
+## Hosting on GitHub Pages
+
+This repository serves the launcher via GitHub Pages at
+<https://robloxgamee1231-ctrl.github.io/Sonic-Port/>.
+
+- The Pages config is set to "GitHub Actions" (workflow build type).
+  `.github/workflows/pages.yml` builds the site artifact and deploys it.
+- Pushing to `main` (or a manual run from the Actions tab) deploys the site.
+- The workflow uploads only the runtime files: `index.html`, `assets/`,
+  `bundle/` and the genesis-plus-gx core. The zero-dependency server and
+  documentation stay out of the published site.
+- Alternative (one setting, no workflow): in repo Settings -> Pages, set
+  Source to "Deploy from a branch: `main`, `/`" — the same static files serve
+  without Actions. This also works but ignores the workflow file above.
+
 ## Not included / not verified
 
 - Touch controls and the gamepad chip are implemented but **unverified in a real
